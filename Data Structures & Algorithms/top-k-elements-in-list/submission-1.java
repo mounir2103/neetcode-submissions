@@ -1,34 +1,56 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
+        
+        // HashMap<Integer, Integer> map = new HashMap<>();
+        // int[] result = new int[k];
+
+        // for(int i=0; i<nums.length; i++){
+        //     map.merge(nums[i], 1, Integer :: sum);
+        // }
+
+        // List<Map.Entry<Integer, Integer>> sortedValues = new ArrayList<>(map.entrySet());
+        // sortedValues.sort(Map.Entry.comparingByValue(Collections.reverseOrder()));
+
+        // for(int j=0; j<k; j++){
+        //     result[j] = sortedValues.get(j).getKey();
+        // }
+        // return result;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Second try
         HashMap<Integer, Integer> map = new HashMap<>();
         int[] result = new int[k];
-        List<Integer> temp = new ArrayList<>();
 
-        for(int n : nums){
-            if(map.getOrDefault(n, 0) == 0){
-                map.put(n, 1);
-            }else{
-                map.put(n, map.get(n)+1);
-            }
+        for(int i=0; i<nums.length; i++){
+            map.merge(nums[i], 1, Integer :: sum);
         }
 
+        List<Map.Entry<Integer, Integer>> sorted = new ArrayList<>(map.entrySet());
+        sorted.sort(Map.Entry.comparingByValue(Collections.reverseOrder()));
 
-        for(int i : map.keySet()){
-            temp.add(map.get(i));
+
+        for(int i=0; i<k; i++){
+            result[i] = sorted.get(i).getKey();
         }
 
-        Collections.sort(temp);
-        temp.sort(Collections.reverseOrder());
-
-        for(int j=0; j<k; j++){
-            for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-                if (entry.getValue().equals(temp.get(j))) {
-                    int key = entry.getKey();
-                    result[j] = key;
-                    break;
-                }
-            }
-        }
 
         return result;
 
